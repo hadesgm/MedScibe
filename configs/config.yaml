@@ -1,0 +1,52 @@
+# Medical Speech-to-Text SOAP Note Generator - Configuration
+
+# ASR Model
+asr:
+  model_name: "openai/whisper-small"
+  language: "en"
+  task: "transcribe"
+  device: "mps"  # Apple Silicon GPU. Use "cuda" on Windows/Linux with NVIDIA GPU, "cpu" as fallback
+
+# Fine-tuning
+training:
+  output_dir: "./models/whisper-medical"
+  num_epochs: 3
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  warmup_steps: 50
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  max_audio_length_seconds: 30
+
+# Data
+data:
+  mtsamples_path: "./data/mtsamples.csv"
+  audio_dir: "./data/audio"
+  processed_dir: "./data/processed"
+  train_split: 0.85
+  max_samples: 500  # limit for M4 Air training time
+
+# Medical NER
+ner:
+  model: "en_core_sci_md"
+
+# Ollama LLM for SOAP generation
+llm:
+  model: "qwen2.5:7b"  # using locally available model
+  base_url: "http://localhost:11434"
+  temperature: 0.3
+  max_tokens: 1024
+
+# Audio recording
+audio:
+  sample_rate: 16000
+  channels: 1
+  dtype: "float32"
+
+# Gradio UI
+ui:
+  title: "MedScribe - Medical Speech-to-Text SOAP Generator"
+  theme: "soft"
+  share: false

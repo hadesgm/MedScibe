@@ -1,0 +1,24 @@
+# Inference-only dependencies (no training needed)
+
+# ASR
+openai-whisper
+torch
+torchaudio
+transformers
+peft
+
+# Audio
+soundfile
+librosa
+
+# Medical NER
+spacy
+
+# LLM
+ollama
+
+# UI
+gradio
+
+# Utilities
+numpy
